@@ -1,0 +1,14 @@
+name: CaseGate
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -m unittest
+      - run: python3 casegate.py --base "${{ github.event.pull_request.base.sha }}"
